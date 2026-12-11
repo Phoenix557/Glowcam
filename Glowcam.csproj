@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Glowcam.exe – tray app that runs the phone server, receives the phone's
+    WebRTC stream in a WebView2, and feeds frames to "Glowcam"
+    (GlowcamCamera.dll, built separately by ..\build.ps1).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Glowcam</AssemblyName>
+    <RootNamespace>Glowcam</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Glowcam</Product>
+    <Company>Phoenix557</Company>
+    <Authors>Phoenix557</Authors>
+    <Copyright>Copyright © 2026 Phoenix557</Copyright>
+    <Description>Use your phone's camera as a webcam.</Description>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon>glowcam.ico</ApplicationIcon>
+    <!-- WebView2 also ships a WPF assembly we don't use; its WindowsBase clash is harmless. -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Kestrel for the phone server, inside the same process as the UI. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The styled uninstaller (Glowcam.exe uninstall mode) shares the setup's code and page. -->
+    <Compile Include="..\shared\*.cs" LinkBase="Shared" />
+    <EmbeddedResource Include="..\shared\setup.html" LogicalName="setup.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The web app is shared with the Node version: ../../public → wwwroot. -->
+    <Content Include="..\..\public\**\*" LinkBase="wwwroot" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
